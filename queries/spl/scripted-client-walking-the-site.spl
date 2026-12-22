@@ -1,0 +1,14 @@
+``` ARTEX Detection: Scripted client walking the site ```
+search index=index_azure sourcetype="azure:services" category IN (AppServiceHTTPLogs, ApplicationGatewayAccessLog)
+| spath input=properties
+| eval client=coalesce(CIp, 'properties.CIp', clientIP, 'properties.clientIP', "no address")
+| eval agent=coalesce(UserAgent, 'properties.UserAgent', userAgent, 'properties.userAgent', "no agent")
+| where match(agent, "(?i)^(curl|wget|python-urllib|python-requests|python-httpx|go-http-client)/|headlesschrome|powershell/")
+| eval site=coalesce(CsHost, 'properties.CsHost', originalHost, 'properties.originalHost', 'properties.host', "no site")
+| eval path=coalesce(CsUriStem, 'properties.CsUriStem', requestUri, 'properties.requestUri')
+| eval path=mvindex(split(path, "?"), 0)
+| bin _time span=10s
+| stats count as requests dc(path) as pages values(path) as examples by client agent site _time
+| where pages>=10 OR match(agent, "(?i)headlesschrome")
+| eval examples=mvindex(examples, 0, 19)
+| sort - pages

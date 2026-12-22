@@ -1,0 +1,1 @@
+Get-Service AADConnectProvisioningAgent | Select-Object Name,Status | Out-String; Get-CimInstance Win32_Service -Filter "Name='AADConnectProvisioningAgent'" | Select-Object StartName | Out-String; (Get-Module -ListAvailable AADCloudSyncTools).Version; echo DONE

@@ -1,0 +1,4 @@
+$ErrorActionPreference='SilentlyContinue'
+"### migration"; Get-Content 'C:\ProgramData\MizanChain\records\PortalRelease-20261206\Database\migration-coordination.md' -Raw
+"### deployment cache"; $f=Get-ChildItem 'C:\inetpub\mizanpay\App_Data\deployment' -Recurse -Force -File; "count="+$f.Count+" bytes="+($f|Measure-Object Length -Sum).Sum; $f | Sort-Object FullName | ForEach-Object { "{0}`t{1}" -f $_.FullName,$_.Length }
+"### site-summary"; $s=Get-ChildItem 'C:\inetpub\mizanpay' -Recurse -Force -File | Where-Object {$_.FullName -notmatch '\\App_Data\\kyc\\|\\uploads\\'}; "count="+$s.Count+" bytes="+($s|Measure-Object Length -Sum).Sum

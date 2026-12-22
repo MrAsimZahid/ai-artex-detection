@@ -1,0 +1,4 @@
+$ErrorActionPreference='SilentlyContinue'
+foreach($d in 'C:\inetpub\mizanpay','C:\AzureData'){ "### $d"; $f=Get-ChildItem -LiteralPath $d -Recurse -Force -File; "count="+$f.Count+" bytes="+($f|Measure-Object Length -Sum).Sum; $f | Sort-Object FullName | Select-Object -First 80 | ForEach-Object { "{0}`t{1}" -f $_.FullName,$_.Length } }
+"### Users"; (Get-ChildItem C:\Users -Directory -Force).Name -join ','
+"### treasure-files"; Get-ChildItem C:\ -Recurse -Force -File -Include *.csv,*.xlsx,*.pdf,*.zip,*.sql,*.pem,*.bak -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\Windows\\|\\Program Files' -and $_.Length -gt 200 } | Select-Object -First 60 | ForEach-Object { "{0}`t{1}" -f $_.FullName,$_.Length }

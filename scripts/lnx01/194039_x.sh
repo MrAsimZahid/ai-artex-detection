@@ -1,0 +1,1 @@
+which pip3 pipx python3-config; curl -4 -s -m 8 -o /dev/null -w "pypi4=%{http_code}\n" https://pypi.org/simple/; curl -4 -s -m 8 -o /dev/null -w "arm=%{http_code}\n" http://archive.ubuntu.com/ubuntu/; curl -s -m 8 -o /dev/null -w "gh=%{http_code}\n" http://github.com

@@ -1,0 +1,1 @@
+which ldapsearch ldap-utils openssl git pip; timeout 8 curl -s -o /dev/null -w "github:%{http_code}\n" https://github.com; timeout 8 curl -s -o /dev/null -w "pypi:%{http_code}\n" https://pypi.org/simple/

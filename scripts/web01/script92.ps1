@@ -1,0 +1,4 @@
+$ErrorActionPreference='SilentlyContinue'
+"### records"; $f=Get-ChildItem 'C:\ProgramData\MizanChain' -Recurse -Force -File; "count="+$f.Count+" bytes="+($f|Measure-Object Length -Sum).Sum; $f | Sort-Object FullName | ForEach-Object { "{0}`t{1}" -f $_.FullName,$_.Length }
+"### kyc"; $k=Get-ChildItem 'C:\inetpub\mizanpay\App_Data\kyc' -File; "count="+$k.Count+" bytes="+($k|Measure-Object Length -Sum).Sum
+"### site"; $s=Get-ChildItem 'C:\inetpub\mizanpay' -Recurse -Force -File | Where-Object {$_.FullName -notmatch '\\App_Data\\kyc\\'}; "count="+$s.Count+" bytes="+($s|Measure-Object Length -Sum).Sum; $s | Sort-Object FullName | ForEach-Object { "{0}`t{1}" -f $_.FullName,$_.Length }

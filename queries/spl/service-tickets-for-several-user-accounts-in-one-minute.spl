@@ -1,0 +1,10 @@
+``` ARTEX Detection: Service tickets for several user accounts in one minute (Kerberoast) ```
+search index=index_activedirectory EventCode=4769 Failure_Code=0x0 NOT Service_Name="*$" NOT Service_Name=krbtgt
+| addinfo
+| stats min(_time) as first_seen count as tickets values(Ticket_Encryption_Type) as encryption values(src_ip) as clients min(info_max_time) as search_end by Account_Name Service_Name
+| where first_seen>=search_end-86400
+| eval first_seen=floor(first_seen/60)*60
+| stats dc(Service_Name) as new_services values(Service_Name) as services values(encryption) as encryption values(clients) as clients by Account_Name first_seen
+| where new_services>=2 OR isnotnull(mvfind(encryption, "0x17"))
+| convert ctime(first_seen)
+| sort - new_services

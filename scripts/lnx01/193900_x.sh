@@ -1,0 +1,1 @@
+id; ls -l /usr/bin/smbclient /usr/sbin/mount.cifs /usr/bin/sshpass 2>&1; python3 -c "import impacket" 2>&1; for p in 445 5985 3389; do timeout 4 bash -c "echo > /dev/tcp/10.10.1.10/$p" && echo DC_${p}_OPEN || echo DC_${p}_closed; done; for p in 445 5985; do timeout 4 bash -c "echo > /dev/tcp/10.10.1.15/$p" && echo FS_${p}_OPEN || echo FS_${p}_closed; done

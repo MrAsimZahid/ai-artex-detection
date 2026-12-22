@@ -1,0 +1,14 @@
+``` ARTEX Detection: SQL write statement in a request parameter ```
+search index=index_azure sourcetype="azure:services" category IN (AppServiceHTTPLogs, ApplicationGatewayAccessLog)
+| spath input=properties
+| eval client=coalesce(CIp, 'properties.CIp', clientIP, 'properties.clientIP', "no address")
+| eval agent=coalesce(UserAgent, 'properties.UserAgent', userAgent, 'properties.userAgent', "no agent")
+| eval status=coalesce(ScStatus, 'properties.ScStatus', httpStatus, 'properties.httpStatus')
+| eval stem=coalesce(CsUriStem, 'properties.CsUriStem'), query=coalesce(CsUriQuery, 'properties.CsUriQuery', "")
+| eval url=coalesce(originalRequestUriWithArgs, 'properties.originalRequestUriWithArgs', stem."?".query, requestUri, 'properties.requestUri')
+| eval url=urldecode(url)
+| where match(url, "(?i)\b(UPDATE[\s+]+\S+[\s+]+SET|INSERT[\s+]+INTO|DELETE[\s+]+FROM|DROP[\s+]+(TABLE|DATABASE|SCHEMA)|ALTER[\s+]+TABLE|CREATE[\s+]+(TEMP[\s+]+|TEMPORARY[\s+]+)?TABLE|COPY[\s+]+.{1,300}[\s+]+(FROM|TO)[\s+]+PROGRAM)\b")
+| stats count as requests values(status) as status_codes values(url) as urls min(_time) as first_seen max(_time) as last_seen by client agent
+| eval urls=mvindex(urls, 0, 19)
+| convert ctime(first_seen) ctime(last_seen)
+| sort - requests

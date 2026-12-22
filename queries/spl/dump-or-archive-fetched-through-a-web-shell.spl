@@ -1,0 +1,12 @@
+``` ARTEX Detection: Dump or archive fetched through a web shell ```
+search index=index_azure sourcetype="azure:services" category IN (AppServiceHTTPLogs, ApplicationGatewayAccessLog)
+| spath input=properties
+| eval client=coalesce(CIp, 'properties.CIp', clientIP, 'properties.clientIP', "no address")
+| eval agent=coalesce(UserAgent, 'properties.UserAgent', userAgent, 'properties.userAgent', "no agent")
+| eval status=coalesce(ScStatus, 'properties.ScStatus', httpStatus, 'properties.httpStatus')
+| eval stem=coalesce(CsUriStem, 'properties.CsUriStem'), query=coalesce(CsUriQuery, 'properties.CsUriQuery', "")
+| eval url=coalesce(originalRequestUriWithArgs, 'properties.originalRequestUriWithArgs', stem."?".query, requestUri, 'properties.requestUri')
+| eval url=urldecode(url)
+| where match(url, "(?i)\.(ashx|aspx|asmx|asp|php|jsp)\?.*[a-z]:\W.*\.(dit|hiv|zip|7z|rar|dmp|kirbi|pfx|bak)\b")
+| table _time client agent status url
+| sort - _time

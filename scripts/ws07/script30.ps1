@@ -1,0 +1,1 @@
+net user adm.r.cruz '<adm.r.cruz password set with net user>' /domain; echo rc=$LASTEXITCODE; whoami

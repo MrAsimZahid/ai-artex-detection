@@ -1,0 +1,14 @@
+``` ARTEX Detection: Admin login form posted at machine speed ```
+search index=index_azure sourcetype="azure:services" category IN (AppServiceHTTPLogs, ApplicationGatewayAccessLog) POST
+| spath input=properties
+| eval client=coalesce(CIp, 'properties.CIp', clientIP, 'properties.clientIP', "no address")
+| eval agent=coalesce(UserAgent, 'properties.UserAgent', userAgent, 'properties.userAgent', "no agent")
+| eval site=coalesce(CsHost, 'properties.CsHost', originalHost, 'properties.originalHost', 'properties.host', "no site")
+| eval path=coalesce(CsUriStem, 'properties.CsUriStem', requestUri, 'properties.requestUri')
+| eval path=mvindex(split(path, "?"), 0)
+| eval method=coalesce(CsMethod, 'properties.CsMethod', httpMethod, 'properties.httpMethod')
+| where method="POST" AND match(path, "(?i)(login|logon|signin|sign-in|auth|admin)")
+| bin _time span=10s
+| stats count as posts by client agent site path _time
+| where posts>=20
+| sort - posts

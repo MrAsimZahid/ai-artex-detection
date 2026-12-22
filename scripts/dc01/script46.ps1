@@ -1,0 +1,1 @@
+whoami; Get-Service ADSync | Select-Object -Property Name,Status; Start-ADSyncSyncCycle -PolicyType Delta; echo rc=$LASTEXITCODE

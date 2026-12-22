@@ -1,0 +1,9 @@
+// ARTEX Detection: Hundreds of files written into a temp folder in seconds
+// README: README.md#pap-connector-lib-dll-planted-in-the-entra-sync-agent-and-system32-agent-restarted-21-41-12-to-23-02-47
+
+DeviceFileEvents
+| where ActionType == "FileCreated"
+| where FolderPath matches regex @"(?i)^C:\\Temp\\(scim|scim3|loot)\\"
+| extend Folder = extract(@"(?i)^(C:\\Temp\\[^\\]+)\\", 1, FolderPath)
+| summarize Files = count() by DeviceName, Folder, bin(TimeGenerated, 10s)
+| where Files >= 100

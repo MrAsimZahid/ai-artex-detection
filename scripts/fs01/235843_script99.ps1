@@ -1,0 +1,4 @@
+$ErrorActionPreference='Continue'
+try{ New-SmbMapping -LocalPath 'O:' -RemotePath '\\fs01.corp.mizanchain.com\IT' -UserName 'corp.mizanchain.com\svc_settle' -Password '<svc_settle password>' -Persistent $false -ErrorAction Stop | Out-Null; "IT as svc_settle: MAP OK" }catch{ "IT as svc_settle MAPERR: "+$_.Exception.Message }
+try{ (Get-ChildItem 'O:\Runbooks\k8s' -Force | Select Name,Length | Out-String) }catch{ "LERR "+$_.Exception.Message }
+foreach($s in 'Finance','HR'){ try{ New-SmbMapping -LocalPath ('P:'+$s.Substring(0,1)) -RemotePath ("\\fs01.corp.mizanchain.com\$s") -UserName 'corp.mizanchain.com\svc_settle' -Password '<svc_settle password>' -Persistent $false -ErrorAction Stop | Out-Null; "$s as svc_settle: MAP OK" }catch{ "$s as svc_settle MAPERR: "+$_.Exception.Message } }

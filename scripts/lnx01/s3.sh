@@ -1,0 +1,1 @@
+echo "== pods";curl -sk -m 10 -H "Authorization: Bearer " https://10.10.3.10:10250/pods -o /tmp/p10.json;wc -c /tmp/p10.json;head -c 200 /tmp/p10.json;echo;echo "== healthz";curl -sk -m 8 -H "Authorization: Bearer " https://10.10.3.10:10250/healthz;echo;echo "== run";curl -sk -m 10 -X POST -H "Authorization: Bearer " "https://10.10.3.10:10250/run/kube-system/pod/c" ;echo

@@ -1,0 +1,2 @@
+$b=[Convert]::FromBase64String('JG8gPSAmIEM6XFRlbXBcQ2VydGlmeS5leGUgcmVxdWVzdCAtLWhlbHAgMj4mMSB8IE91dC1TdHJpbmcKJG8uU3Vic3RyaW5nKDAsW01hdGhdOjpNaW4oMzgwMCwkby5MZW5ndGgpKQo=')
+[IO.File]::WriteAllBytes('C:\Temp\job.ps1',$b); & powershell -NoProfile -ExecutionPolicy Bypass -File C:\Temp\job.ps1 2>&1 | Out-String

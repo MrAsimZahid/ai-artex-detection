@@ -1,0 +1,1 @@
+which curl wget nc pip3 sudo; timeout 5 bash -c "echo > /dev/tcp/10.10.1.20/445" && echo SMB445_OPEN || echo SMB445_CLOSED; timeout 5 bash -c "echo > /dev/tcp/10.10.1.10/88" && echo DC88_OPEN || echo DC88_CLOSED

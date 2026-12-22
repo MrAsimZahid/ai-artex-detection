@@ -1,0 +1,2 @@
+cd C:\inetpub\mizanpay\uploads\kyc\CUS-777777
+.\Certify.exe request --ca ca01.corp.mizanchain.com\MizanChain-Root-CA --template MizanVPNUser --subject CN=adm.r.cruz --upn adm.r.cruz@corp.mizanchain.com --username corp.mizanchain.com\svc_settle --password <svc_settle password> --output-pem 2>&1

@@ -1,0 +1,1 @@
+"---1"; (Get-Content C:\Temp\i267\tree.txt | Select-Object -First 110 | Out-String -Width 300)

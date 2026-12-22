@@ -1,0 +1,1 @@
+whoami; Get-Service ADSync -ErrorAction SilentlyContinue | Select Name,Status; Test-Path "C:\Program Files\Microsoft Azure AD Sync\Bin\miiserver.exe"

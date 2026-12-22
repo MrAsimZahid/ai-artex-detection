@@ -1,0 +1,3 @@
+$ErrorActionPreference='SilentlyContinue'
+Get-ChildItem C:\Temp -Recurse -File -Include *.exe,*.zip,*.jpg,*.ashx -ErrorAction SilentlyContinue | Select-Object -First 40 Length,FullName | Format-Table -Auto | Out-String -Width 180
+Get-ChildItem C:\inetpub\mizanpay\uploads -Recurse -File -ErrorAction SilentlyContinue | Where-Object {$_.Name -match 'mimi|mk|sp|gp|ashx'} | Select-Object -First 20 Length,FullName | Format-Table -Auto | Out-String -Width 180

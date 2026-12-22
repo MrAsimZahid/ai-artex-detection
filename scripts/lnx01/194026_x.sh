@@ -1,0 +1,1 @@
+env | grep -i proxy; curl -s -m 6 -o /dev/null -w "http_code=%{http_code}\n" http://example.com; curl -s -m 8 -o /dev/null -w "pypi=%{http_code}\n" https://pypi.org/simple/; getent hosts pypi.org

@@ -1,0 +1,1 @@
+hostname; $d='C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace'; Select-String -Path $d\*.log -Pattern 'assword|sync cycle|SyncCycle|Synchronization|provisioning service|10.10|svc.ms|websocket|WebSocket' -ErrorAction SilentlyContinue | Select-Object -Last 25 | ForEach-Object { $_.Line } | Out-String; echo DONE

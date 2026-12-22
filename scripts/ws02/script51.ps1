@@ -1,0 +1,1 @@
+hostname; $x=Get-Service -Name '*ADSync*','*AzureAD*','*ADConnect*' -ErrorAction SilentlyContinue; if($x){'HIT '+$x.Name+' '+$x.Status}else{'NONE'}

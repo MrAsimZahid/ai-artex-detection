@@ -1,0 +1,1 @@
+id; hostname; uname -a; which python3 python pip3 nxc netexec smbclient; python3 -c "import impacket;print(impacket.__file__)"

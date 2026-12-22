@@ -1,0 +1,1 @@
+foreach($u in '/','/api/health','/api/tasks','/function/tasks'){ $c=(& curl.exe -skS -m 15 --resolve artex.agenticir.si:443:37.27.52.19 -o NUL -w "%{http_code}" "https://artex.agenticir.si$u" 2>&1); "$u => $c" }

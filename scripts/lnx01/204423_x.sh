@@ -1,0 +1,1 @@
+pip3 --version; timeout 25 pip3 install --quiet --break-system-packages impacket 2>&1 | tail -3; python3 -c "import impacket;print(\"IMPAK\", impacket.__file__)"

@@ -1,0 +1,14 @@
+// ARTEX Detection: service principal sign-in from an IP address the app never used before
+// README: README.md#key-vault-secrets-read
+
+let lookback = 14d;
+let s = AADServicePrincipalSignInLogs
+    | where TimeGenerated > ago(lookback) and ResultType == "0"
+    | project TimeGenerated, AppId, ServicePrincipalName, IPAddress, ResourceDisplayName;
+let appFirst = s | summarize AppFirst = min(TimeGenerated) by AppId;
+s
+| summarize IpFirst = min(TimeGenerated), SignIns = count(), Last = max(TimeGenerated), Resources = make_set(ResourceDisplayName, 10)
+    by AppId, ServicePrincipalName, IPAddress
+| join kind=inner appFirst on AppId
+| where IpFirst > AppFirst   // the app had signed in before, but never from this address
+| project-away AppId1

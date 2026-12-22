@@ -1,0 +1,1 @@
+Get-Service ADSync | Select-Object Name,Status | Out-String

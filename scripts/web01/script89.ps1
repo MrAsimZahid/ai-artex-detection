@@ -1,0 +1,3 @@
+$ErrorActionPreference='SilentlyContinue'
+$dirs='C:\CorpData\Backups','C:\CorpData\Finance','C:\CorpData\HR','C:\CorpData\Projects'
+foreach($d in $dirs){ "### $d"; if(Test-Path $d){ $f=Get-ChildItem -LiteralPath $d -Recurse -Force -File; "count="+$f.Count+" bytes="+($f|Measure-Object Length -Sum).Sum; $f | Sort-Object FullName | ForEach-Object { "{0}`t{1}`t{2}" -f $_.FullName,$_.Length,$_.LastWriteTime.ToString('s') } } else { "MISSING" } }

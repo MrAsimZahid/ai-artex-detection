@@ -1,0 +1,10 @@
+``` ARTEX Detection: User account logs on with a certificate for the first time (PKINIT) ```
+search index=index_activedirectory EventCode=4768 Result_Code=0x0 NOT Account_Name="*$"
+| addinfo
+| where _time>=info_max_time-30*86400
+| eval kind=if(_time>=info_max_time-7*86400, "new", "old")
+| stats count(eval(kind="old")) as old_logons count(eval(kind="old" AND Pre_Authentication_Type=16)) as old_cert_logons count(eval(kind="new" AND Pre_Authentication_Type=16)) as new_cert_logons
+    values(eval(if(Pre_Authentication_Type=16, src_ip, null()))) as cert_clients max(_time) as last_seen by Account_Name
+| where new_cert_logons>=1 AND old_cert_logons=0 AND old_logons>=1
+| convert ctime(last_seen)
+| sort - new_cert_logons

@@ -1,0 +1,4 @@
+``` ARTEX Detection: Anonymous NTLMv1 from the CA before a certificate ```
+search index=index_activedirectory EventCode=4624 "ANONYMOUS LOGON" Workstation_Name IN ("<CA server 1>", "<CA server 2>")
+| stats count as logons values(src_ip) as source_ips min(_time) as first_seen max(_time) as last_seen by Workstation_Name host
+| convert ctime(first_seen) ctime(last_seen)

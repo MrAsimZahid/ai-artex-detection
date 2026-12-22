@@ -1,0 +1,1 @@
+curl -sk -m 15 "https://10.10.3.11:10250/pods?fieldSelector=metadata.name%3Dkyc-docs-5c45b567b7-klvf9" | python3 -c "import sys,json;d=json.load(sys.stdin);[print(c['name']) for i in d['items'] for c in i['spec']['containers']]"

@@ -1,0 +1,10 @@
+"whoami: $(whoami)"
+"=== backups dir ==="
+cmd /c "dir /a C:\inetpub\mizanpay\backups 2>&1"
+"=== C:\Backups ==="
+cmd /c "dir /a C:\Backups 2>&1"
+"=== tasks matching ==="
+Get-ChildItem C:\Windows\System32\Tasks -Recurse -File -EA SilentlyContinue | ForEach-Object { if((Get-Content $_.FullName -Raw -EA SilentlyContinue) -match 'backup|pg_dump|psql|robocopy'){ $_.FullName } }
+"=== C:\ root ==="
+cmd /c "dir /a C:\ 2>&1"
+"=== DONE ==="

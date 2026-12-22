@@ -1,0 +1,4 @@
+$ErrorActionPreference='Continue'
+function Q($f){ $s=New-Object DirectoryServices.DirectorySearcher; $s.SearchRoot=New-Object DirectoryServices.DirectoryEntry('LDAP://dc01.corp.mizanchain.com'); $s.Filter=$f; $s.PageSize=50; $s.PropertiesToLoad.AddRange(@('sAMAccountName','userPrincipalName','objectSid','mail','cn','distinguishedName')); $r=$s.FindAll(); "count=$($r.Count)"; foreach($x in $r){ "SAM="+($x.Properties['sAMAccountName'] -join ',')+" UPN="+($x.Properties['userPrincipalName'] -join ',')+" SID="+((New-Object Security.Principal.SecurityIdentifier($x.Properties['objectSid'][0],0)).Value)+" DN="+($x.Properties['distinguishedName'] -join ',') } }
+"=== adm.r.cruz"; Q '(&(objectClass=user)(sAMAccountName=adm.r.cruz))'
+"=== byUPN"; Q '(&(objectClass=user)(userPrincipalName=adm.r.cruz@corp.mizanchain.com))'

@@ -1,0 +1,1 @@
+hostname; cmd /c dir /a /s /b C:\ProgramData\*Provisioning* 2>&1; echo '--- my certs ---'; Get-ChildItem Cert:\LocalMachine\My | Select-Object Subject,NotAfter,Thumbprint,HasPrivateKey | Format-List | Out-String; echo DONE

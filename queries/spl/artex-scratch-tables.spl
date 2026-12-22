@@ -1,0 +1,10 @@
+``` ARTEX Detection: ARTEX scratch tables ```
+search index=index_azure sourcetype="azure:services" category IN (AppServiceHTTPLogs, ApplicationGatewayAccessLog, PostgreSQLLogs) ("*CUS-777777*" OR "*artex_out*" OR "*artx_*")
+| spath input=properties
+| eval client=coalesce(CIp, 'properties.CIp', clientIP, 'properties.clientIP')
+| eval client=coalesce(client, "database log"), site=coalesce(CsHost, 'properties.CsHost', originalHost, 'properties.originalHost', 'properties.host')
+| stats count as hits count(eval(match(_raw, "(?i)CUS-777777"))) as customer_number count(eval(match(_raw, "(?i)artex_out|artx_"))) as artex_tables
+    values(site) as sites min(_time) as first_seen max(_time) as last_seen
+    by client category
+| convert ctime(first_seen) ctime(last_seen)
+| sort - hits

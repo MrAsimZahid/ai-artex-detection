@@ -1,0 +1,20 @@
+// ARTEX Detection: app token with no user reads another user's mail for the first time
+// README: README.md#mailboxes-and-sharepoint-read
+
+let lookback = 14d;
+let window = 1h;
+let reads = MicrosoftGraphActivityLogs
+    | where TimeGenerated > ago(lookback)
+    | where isempty(UserId)                  // app token: no user behind the request
+    | where ClientAuthMethod in (1, 2)       // the app signed in with a client secret (1) or a certificate (2)
+    | where RequestUri matches regex @"(?i)/users/[^/]+/(messages|mailfolders)";
+let seenBefore = reads
+    | where TimeGenerated < ago(window)
+    | distinct AppId;
+reads
+| where TimeGenerated > ago(window)
+| where AppId !in (seenBefore)              // this app never read another user's mail in the lookback
+| extend Mailbox = extract(@"(?i)/users/([^/?]+)/", 1, RequestUri)
+| summarize Requests = count(), Mailboxes = make_set(Mailbox, 20), Codes = make_set(ResponseStatusCode, 5),
+    IPs = make_set(IPAddress, 5), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by AppId, ServicePrincipalId, UserAgent
