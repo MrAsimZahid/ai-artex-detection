@@ -51,6 +51,9 @@ The report is one HTML file that loads its CSS and images from `assets/` and `im
 
 ## Credit and licenses
 
-- **Case data:** AIR-DS-2026-001 "ARTEX vs Mizan Chain" by Renzon Cruz, Agentic Incident Response ([agenticir.si](https://agenticir.si/research/artex-vs-mizan-chain)), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The scripts in `scripts/` come from this data.
-- **SigmaHQ rules:** Each rule belongs to the authors in its `author` field. The rules are licensed under the [Detection Rule License (DRL) 1.1](queries/sigma/sigmahq/LICENSE.Detection.Rules.md). See the [SigmaHQ rules README](queries/sigma/sigmahq/README.md) for the source commit and the authors.
-- **ARTEX Detections:** Deniz Ciftci. Each file names its author at the top.
+The report and the ARTEX Detections are licensed under the [MIT License](LICENSE). Two parts of the repository keep their own license, and the MIT License does not cover them:
+
+- **Case data:** AIR-DS-2026-001 "ARTEX vs Mizan Chain" by Renzon Cruz, Agentic Incident Response ([agenticir.si](https://agenticir.si/research/artex-vs-mizan-chain)), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The scripts in `scripts/` and the log events in the report come from this data. CC BY-NC 4.0 does not allow commercial use.
+- **SigmaHQ rules:** Each rule in `queries/sigma/sigmahq/` belongs to the authors in its `author` field. The rules are licensed under the [Detection Rule License (DRL) 1.1](queries/sigma/sigmahq/LICENSE.Detection.Rules.md). See the [SigmaHQ rules README](queries/sigma/sigmahq/README.md) for the source commit and the authors.
+
+Deniz Ciftci wrote the ARTEX Detections. Each detection file names its author at the top.
